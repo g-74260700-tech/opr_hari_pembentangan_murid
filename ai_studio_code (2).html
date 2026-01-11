@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hari Pembentangan Murid 2026</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --dark-maroon: #330000;
+            --glow-maroon: #800000;
+            --accent-maroon: #a52a2a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* --- UI WEB APP --- */
+        header {
+            background: linear-gradient(135deg, var(--dark-maroon), var(--glow-maroon));
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        header img {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+
+        .web-container {
+            max-width: 850px;
+            margin: 15px auto;
+            padding: 10px;
+        }
+
+        .input-card {
+            background: #fff;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table.form-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.form-table td {
+            padding: 8px;
+            border-bottom: 1px solid #f8f8f8;
+        }
+
+        .label {
+            font-weight: 600;
+            color: var(--dark-maroon);
+            width: 30%;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .upload-box {
+            border: 2px dashed var(--accent-maroon);
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff5f5;
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .upload-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .btn-jana {
+            background: linear-gradient(135deg, var(--dark-maroon), var(--accent-maroon));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 25px auto;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.3);
+        }
+
+        .btn-jana:hover { transform: scale(1.03); }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* --- PDF LAYOUT (SANDBOX) --- */
+        #pdf-sandbox {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+        }
+
+        .pdf-page {
+            width: 210mm;
+            height: 296mm;
+            padding: 10mm 15mm;
+            background: white;
+            box-sizing: border-box;
+            color: black;
+            overflow: hidden;
+            display: block;
+        }
+
+        .pdf-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .pdf-header img { width: 2.2cm; margin-bottom: 5px; }
+        .pdf-header h1 { font-size: 15pt; margin: 0; font-weight: bold; text-transform: uppercase; }
+        .pdf-header h2 { font-size: 12pt; margin: 0; font-weight: normal; }
+
+        .pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+        }
+
+        .pdf-table td {
+            border: 1px solid black;
+            padding: 6px 12px;
+            font-size: 11pt;
+            color: black;
+        }
+
+        .pdf-img-grid {
+            width: 100%;
+            margin-top: 10px;
+            display: table;
+            border-spacing: 8px;
+        }
+
+        .pdf-img-row { display: table-row; }
+        .pdf-img-cell { display: table-cell; text-align: center; }
+
+        .pdf-img-frame {
+            width: 6cm;
+            height: 5cm;
+            border: 2.0pt solid black;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .pdf-sig {
+            margin-top: 15px;
+            font-size: 11pt;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<header class="no-print">
+    <img src="https://i.postimg.cc/qRH7ZkFd/logo-SMC-AI.jpg" alt="Logo Sekolah">
+    <h1 id="ui-title">HARI PEMBENTANGAN MURID</h1>
+    <h2 id="ui-subtitle">One Page Report (OPR) Tahun 2026</h2>
+    
+    <div style="margin-top: 10px;">
+        <label>Tahun: </label>
+        <select id="selYear" style="width: 80px;" onchange="updateUI()">
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+        </select>
+    </div>
+</header>
+
+<div class="web-container no-print">
+    <div class="input-card">
+        <table class="form-table">
+            <tr>
+                <td class="label">Subjek</td>
+                <td>
+                    <select id="inSubjek">
+                        <option value="BAHASA MELAYU">BAHASA MELAYU</option>
+                        <option value="BAHASA INGGERIS">BAHASA INGGERIS</option>
+                        <option value="MATEMATIK">MATEMATIK</option>
+                        <option value="SAINS">SAINS</option>
+                        <option value="SEJARAH">SEJARAH</option>
+                        <option value="RBT">RBT</option>
+                        <option value="PSV">PSV</option>
+                        <option value="MUZIK">MUZIK</option>
+                        <option value="PENDIDIKAN AGAMA ISLAM">PENDIDIKAN AGAMA ISLAM</option>
+                        <option value="PENDIDIKAN MORAL">PENDIDIKAN MORAL</option>
+                        <option value="BAHASA ARAB">BAHASA ARAB</option>
+                        <option value="BAHASA KADAZANDUSUN">BAHASA KADAZANDUSUN</option>
+                        <option value="PENDIDIKAN JASMANI">PENDIDIKAN JASMANI</option>
+                        <option value="PENDIDIKAN KESIHATAN">PENDIDIKAN KESIHATAN</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Nama Aktiviti</td>
+                <td><input type="text" id="inAktiviti" placeholder="Contoh: Pembentangan Kumpulan"></td>
+            </tr>
+            <tr>
+                <td class="label">Kelas</td>
+                <td>
+                    <select id="inKelas">
+                        <option>6 Harmoni</option><option>6 Simfoni</option><option>6 Melodi</option>
+                        <option>5 Harmoni</option><option>5 Simfoni</option><option>5 Melodi</option>
+                        <option>4 Harmoni</option><option>4 Simfoni</option><option>4 Melodi</option>
+                        <option>3 Harmoni</option><option>3 Simfoni</option><option>3 Melodi</option>
+                        <option>2 Harmoni</option><option>2 Simfoni</option><option>2 Melodi</option>
+                        <option>1 Harmoni</option><option>1 Simfoni</option><option>1 Melodi</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Tarikh</td>
+                <td><input type="date" id="inTarikh" onchange="autoDay()"></td>
+            </tr>
+            <tr>
+                <td class="label">Hari</td>
+                <td><input type="text" id="inHari" readonly placeholder="Automatik"></td>
+            </tr>
+            <tr>
+                <td class="label">Masa</td>
+                <td><input type="time" id="inMasa"></td>
+            </tr>
+            <tr>
+                <td class="label">Muat Naik Gambar</td>
+                <td>
+                    <div class="upload-grid">
+                        <div class="upload-box" onclick="document.getElementById('f1').click()">
+                            <span id="t1">Klik Gambar 1</span><img id="p1">
+                            <input type="file" id="f1" hidden accept="image/*" onchange="preview(event, 1)">
+                        </div>
+                        <div class="upload-box" onclick="document.getElementById('f2').click()">
+                            <span id="t2">Klik Gambar 2</span><img id="p2">
+                            <input type="file" id="f2" hidden accept="image/*" onchange="preview(event, 2)">
+                        </div>
+                        <div class="upload-box" onclick="document.getElementById('f3').click()">
+                            <span id="t3">Klik Gambar 3</span><img id="p3">
+                            <input type="file" id="f3" hidden accept="image/*" onchange="preview(event, 3)">
+                        </div>
+                        <div class="upload-box" onclick="document.getElementById('f4').click()">
+                            <span id="t4">Klik Gambar 4</span><img id="p4">
+                            <input type="file" id="f4" hidden accept="image/*" onchange="preview(event, 4)">
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Disediakan oleh</td>
+                <td>
+                    <select id="inGuru">
+                        <option>LIN LIE LUAN</option><option>LISA TAN TOURIS</option><option>LEONG SOO MUI</option><option>LEE XEN XEN</option><option>PATIMAH BADRI</option><option>JOYCE HIEW KA YEE</option><option>ZALIHA DIANA ADNAN</option><option>ALWI BASARI</option><option>VIVIE FARRENA AFZANNAS OSMAN</option><option>AMIR SHAM MANYON</option><option>CONSILIA CONRAD</option><option>DG JUANITA ABG MOHD JORGY</option><option>FATIMAH ZAHRAA AYOB</option><option>HASHARIDA HARON</option><option>HASLIAH JAPRI</option><option>KHALIZAH A DAMIT</option><option>LIANAH AMPILOR@AMRAN</option><option>MASTIA AMIR</option><option>MUHAMMAD AFNAN ASYRAF SHAMSUDIN</option><option>NENENG RATNA WATI RUKMANA</option><option>NOORCHE HJ. SALI</option><option>NOR AMERA MUMIN</option><option>NORAINI MAJID</option><option>NORHANI AZMI</option><option>NORHAYATI HARUNA</option><option>NUR AZREENAH AMIR @ OSMAN</option><option>NURUL NABILA JUMAIN</option><option>RINI ASWANDA JUKILIN</option><option>ROSLI SAID</option><option>ROSLIANAH HJ KISSON</option><option>ROSTINI SUKRI</option><option>SABTURINAH ASGALI</option><option>SANDRA PAULINUS</option><option>SILVENS SIGA SILVESTER</option><option>SITI MAISARAH ZULKIFLE</option><option>SITI MUNIRAH HANAN</option><option>SUSILAH SEERAMAN A/P KALI</option><option>YONG TET KIONG</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+        
+        <button class="btn-jana" onclick="exportPDF()">JANA PDF (SATU MUKA)</button>
+    </div>
+</div>
+
+<footer class="no-print">
+    © 2026 Unit Kurikulum SK ST MARY CONVENT | Dibangunkan untuk kegunaan dalaman sahaja.
+</footer>
+
+<!-- TEMPLATE PDF (SANDBOX) -->
+<div id="pdf-sandbox">
+    <div class="pdf-page" id="pdf-content">
+        <div class="pdf-header">
+            <img src="https://i.postimg.cc/qRH7ZkFd/logo-SMC-AI.jpg">
+            <h1>One Page Report (OPR)</h1>
+            <h2>HARI PEMBENTANGAN MURID <span id="pdf-y">2026</span></h2>
+        </div>
+
+        <table class="pdf-table">
+            <tr><td style="width:30%; font-weight:bold;">Subjek</td><td id="pdf-sbj"></td></tr>
+            <tr><td style="font-weight:bold;">Nama Aktiviti</td><td id="pdf-akt"></td></tr>
+            <tr><td style="font-weight:bold;">Kelas</td><td id="pdf-kls"></td></tr>
+            <tr><td style="font-weight:bold;">Tarikh</td><td id="pdf-tar"></td></tr>
+            <tr><td style="font-weight:bold;">Hari</td><td id="pdf-hari"></td></tr>
+            <tr><td style="font-weight:bold;">Masa</td><td id="pdf-mas"></td></tr>
+        </table>
+
+        <div class="pdf-img-grid">
+            <div class="pdf-img-row">
+                <div class="pdf-img-cell"><img id="out1" class="pdf-img-frame"></div>
+                <div class="pdf-img-cell"><img id="out2" class="pdf-img-frame"></div>
+            </div>
+            <div class="pdf-img-row">
+                <div class="pdf-img-cell"><img id="out3" class="pdf-img-frame"></div>
+                <div class="pdf-img-cell"><img id="out4" class="pdf-img-frame"></div>
+            </div>
+        </div>
+
+        <div class="pdf-sig">
+            Disediakan oleh,<br><br><br>
+            __________________________<br>
+            <strong><span id="pdf-gr"></span></strong>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateUI() {
+        const y = document.getElementById('selYear').value;
+        document.getElementById('ui-subtitle').innerText = `One Page Report (OPR) Tahun ${y}`;
+        document.getElementById('pdf-y').innerText = y;
+    }
+
+    function autoDay() {
+        const val = document.getElementById('inTarikh').value;
+        if(val) {
+            const d = new Date(val);
+            const days = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+            document.getElementById('inHari').value = days[d.getDay()];
+        }
+    }
+
+    function preview(e, id) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            document.getElementById('p' + id).src = reader.result;
+            document.getElementById('p' + id).style.display = 'block';
+            document.getElementById('t' + id).style.display = 'none';
+            document.getElementById('out' + id).src = reader.result;
+        }
+        reader.readAsDataURL(e.target.files[0]);
+    }
+
+    function exportPDF() {
+        // Sync Data
+        document.getElementById('pdf-sbj').innerText = document.getElementById('inSubjek').value;
+        document.getElementById('pdf-akt').innerText = document.getElementById('inAktiviti').value;
+        document.getElementById('pdf-kls').innerText = document.getElementById('inKelas').value;
+        document.getElementById('pdf-tar').innerText = document.getElementById('inTarikh').value;
+        document.getElementById('pdf-hari').innerText = document.getElementById('inHari').value;
+        document.getElementById('pdf-mas').innerText = document.getElementById('inMasa').value;
+        document.getElementById('pdf-gr').innerText = document.getElementById('inGuru').value;
+
+        const element = document.getElementById('pdf-content');
+        const filename = 'OPR_Hari_Pembentangan_' + (document.getElementById('inAktiviti').value || 'Murid') + '.pdf';
+        
+        const opt = {
+            margin: 0,
+            filename: filename,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, scrollY: 0, scrollX: 0 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: 'avoid-all' }
+        };
+
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>
